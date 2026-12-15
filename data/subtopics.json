@@ -1,0 +1,400 @@
+{
+ "grammar": [
+  {
+   "k": "adjectives_and_adverbs",
+   "l": "Adjectives and adverbs"
+  },
+  {
+   "k": "agreement",
+   "l": "التطابق"
+  },
+  {
+   "k": "articles",
+   "l": "أدوات a/an/the"
+  },
+  {
+   "k": "be_going_to",
+   "l": "Be going to"
+  },
+  {
+   "k": "causative_forms",
+   "l": "Causative forms"
+  },
+  {
+   "k": "comparatives_and_superlatives",
+   "l": "Comparatives and superlatives"
+  },
+  {
+   "k": "comparison",
+   "l": "المقارنة"
+  },
+  {
+   "k": "conditionals",
+   "l": "الجمل الشرطية"
+  },
+  {
+   "k": "conjunctions_and_connectors",
+   "l": "Conjunctions and connectors"
+  },
+  {
+   "k": "future_continuous",
+   "l": "Future continuous"
+  },
+  {
+   "k": "future_perfect",
+   "l": "Future perfect"
+  },
+  {
+   "k": "future_perfect_continuous",
+   "l": "Future perfect continuous"
+  },
+  {
+   "k": "future_simple",
+   "l": "Future simple"
+  },
+  {
+   "k": "gerunds",
+   "l": "المصدر المرفوع"
+  },
+  {
+   "k": "gerunds_and_infinitives",
+   "l": "Gerunds and infinitives"
+  },
+  {
+   "k": "inversion",
+   "l": "القلب"
+  },
+  {
+   "k": "modal_verbs",
+   "l": "Modal verbs"
+  },
+  {
+   "k": "nouns_plurals_and_possessives",
+   "l": "Nouns, plurals and possessives"
+  },
+  {
+   "k": "passive",
+   "l": "المبني للمجهول"
+  },
+  {
+   "k": "passive_voice",
+   "l": "Passive voice"
+  },
+  {
+   "k": "past_continuous",
+   "l": "Past continuous"
+  },
+  {
+   "k": "past_perfect",
+   "l": "Past perfect"
+  },
+  {
+   "k": "past_perfect_continuous",
+   "l": "Past perfect continuous"
+  },
+  {
+   "k": "past_simple",
+   "l": "Past simple"
+  },
+  {
+   "k": "prepositions",
+   "l": "حروف الجر"
+  },
+  {
+   "k": "present_continuous",
+   "l": "Present continuous"
+  },
+  {
+   "k": "present_perfect",
+   "l": "Present perfect"
+  },
+  {
+   "k": "present_perfect_continuous",
+   "l": "Present perfect continuous"
+  },
+  {
+   "k": "present_simple",
+   "l": "Present simple"
+  },
+  {
+   "k": "pronouns",
+   "l": "الضمائر"
+  },
+  {
+   "k": "pronouns_and_possessives",
+   "l": "Pronouns and possessives"
+  },
+  {
+   "k": "quantifiers",
+   "l": "أدوات الكمية"
+  },
+  {
+   "k": "quantifiers_and_countability",
+   "l": "Quantifiers and countability"
+  },
+  {
+   "k": "question_forms_and_question_tags",
+   "l": "Question forms and question tags"
+  },
+  {
+   "k": "questions",
+   "l": "الأسئلة"
+  },
+  {
+   "k": "relative",
+   "l": "الجمل الوصلية"
+  },
+  {
+   "k": "relative_clauses",
+   "l": "Relative clauses"
+  },
+  {
+   "k": "reported",
+   "l": "الكلام المنقول"
+  },
+  {
+   "k": "reported_speech",
+   "l": "Reported speech"
+  },
+  {
+   "k": "sentence_correction_and_mixed_grammar",
+   "l": "Sentence correction and mixed grammar"
+  },
+  {
+   "k": "subject_verb_agreement",
+   "l": "Subject-verb agreement"
+  },
+  {
+   "k": "subjunctive",
+   "l": "التوصية"
+  },
+  {
+   "k": "subjunctive_and_formal_structures",
+   "l": "Subjunctive and formal structures"
+  },
+  {
+   "k": "word_order",
+   "l": "Word order"
+  },
+  {
+   "k": "writing",
+   "l": "✏️ كتابة وإخراج"
+  }
+ ],
+ "tenses": [
+  {
+   "k": "future",
+   "l": "المستقبل"
+  },
+  {
+   "k": "mixed",
+   "l": "أزمنة مختلطة"
+  },
+  {
+   "k": "past",
+   "l": "الماضي"
+  },
+  {
+   "k": "perfect",
+   "l": "التام"
+  },
+  {
+   "k": "present",
+   "l": "المضارع"
+  },
+  {
+   "k": "writing",
+   "l": "✏️ كتابة وإخراج"
+  }
+ ],
+ "vocab": [
+  {
+   "k": "academic_vocabulary",
+   "l": "Academic vocabulary"
+  },
+  {
+   "k": "antonyms",
+   "l": "Antonyms"
+  },
+  {
+   "k": "collocations",
+   "l": "تراكيب شائعة"
+  },
+  {
+   "k": "confusing_words",
+   "l": "Confusing words"
+  },
+  {
+   "k": "context_clues",
+   "l": "Context clues"
+  },
+  {
+   "k": "dependent_prepositions",
+   "l": "Dependent prepositions"
+  },
+  {
+   "k": "idioms",
+   "l": "تعابير مثلية"
+  },
+  {
+   "k": "meanings",
+   "l": "المعاني"
+  },
+  {
+   "k": "odd",
+   "l": "الكلمة الشاذة"
+  },
+  {
+   "k": "opposites",
+   "l": "الأضداد"
+  },
+  {
+   "k": "phrasal_verbs",
+   "l": "Phrasal verbs"
+  },
+  {
+   "k": "prefixes_and_suffixes",
+   "l": "Prefixes and suffixes"
+  },
+  {
+   "k": "spelling",
+   "l": "Spelling"
+  },
+  {
+   "k": "synonyms",
+   "l": "المرادفات"
+  },
+  {
+   "k": "themes",
+   "l": "مجالات متنوعة"
+  },
+  {
+   "k": "translation",
+   "l": "الترجمة"
+  },
+  {
+   "k": "word_formation",
+   "l": "Word formation"
+  },
+  {
+   "k": "writing",
+   "l": "✏️ كتابة وإخراج"
+  }
+ ],
+ "verbs": [
+  {
+   "k": "irr_easy",
+   "l": "أفعال شاذة سهلة"
+  },
+  {
+   "k": "irr_hard",
+   "l": "أفعال شاذة صعبة"
+  },
+  {
+   "k": "irr_medium",
+   "l": "أفعال شاذة متوسطة"
+  },
+  {
+   "k": "writing",
+   "l": "✏️ كتابة وإخراج"
+  }
+ ],
+ "phrases": [
+  {
+   "k": "collocations",
+   "l": "تراكيب شائعة"
+  },
+  {
+   "k": "fixed",
+   "l": "عبارات ثابتة"
+  },
+  {
+   "k": "idioms",
+   "l": "تعابير مثلية"
+  },
+  {
+   "k": "phrasal",
+   "l": "الأفعال المركبة"
+  }
+ ],
+ "common": [
+  {
+   "k": "conversation",
+   "l": "محادثة"
+  },
+  {
+   "k": "editing_and_revision",
+   "l": "Editing and revision"
+  },
+  {
+   "k": "everyday_conversations",
+   "l": "Everyday conversations"
+  },
+  {
+   "k": "idioms",
+   "l": "تعابير مثلية"
+  },
+  {
+   "k": "mistakes",
+   "l": "أخطاء شائعة"
+  },
+  {
+   "k": "proverbs",
+   "l": "أمثال"
+  },
+  {
+   "k": "punctuation_and_capitalization",
+   "l": "Punctuation and capitalization"
+  },
+  {
+   "k": "register_and_discourse",
+   "l": "Register and discourse"
+  },
+  {
+   "k": "sentence_transformation",
+   "l": "Sentence transformation"
+  },
+  {
+   "k": "sentences",
+   "l": "ترجمة جمل"
+  },
+  {
+   "k": "writing",
+   "l": "✏️ كتابة وإخراج"
+  }
+ ],
+ "reading": [
+  {
+   "k": "bakery_planning",
+   "l": "Bakery planning"
+  },
+  {
+   "k": "bike_sharing",
+   "l": "Bike-sharing"
+  },
+  {
+   "k": "community_garden",
+   "l": "Community garden"
+  },
+  {
+   "k": "coral_reef_survey",
+   "l": "Coral reef survey"
+  },
+  {
+   "k": "library_workshops",
+   "l": "Library workshops"
+  },
+  {
+   "k": "saving_water",
+   "l": "Saving water"
+  },
+  {
+   "k": "sleep_and_memory",
+   "l": "Sleep and memory"
+  },
+  {
+   "k": "student_exchange",
+   "l": "Student exchange"
+  }
+ ]
+}

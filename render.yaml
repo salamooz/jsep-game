@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: jsep-game
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/bootstrap
+    envVars:
+      - key: ADMIN_PIN
+        value: "963510"
+      - key: NODE_VERSION
+        value: "20"

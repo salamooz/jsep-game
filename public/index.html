@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JSEP — JAMJOM Strategy in English Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="location.hash='#/home'">🎯 JSEP — JAMJOM Strategy</div>
+    <nav class="nav">
+      <button id="voiceBtn" class="nav-btn voice-btn" title="الدردشة الصوتية">🎙️ اتصال صوتي</button>
+      <a href="#/home" class="nav-btn">🏠 الرئيسية</a>
+      <a href="#/board" class="nav-btn">🏆 اللوحة</a>
+      <a href="#/admin" class="nav-btn">🎛️ المضيف</a>
+      <button id="soundBtn" class="nav-btn icon-only" title="المؤثرات الصوتية">🔊</button>
+      <button id="musicBtn" class="nav-btn icon-only" title="الموسيقى التحفيزية (يمكن إيقافها)">🎵</button>
+    </nav>
+  </header>
+
+  <!-- ===== Live race strip (battery progress of all competitors) ===== -->
+  <div id="raceStrip" class="race-strip" style="display:none"></div>
+
+  <!-- ===== Voice panel ===== -->
+  <div id="voicePanel" class="voice-panel" style="display:none">
+    <div class="voice-panel-head">
+      <b>🎙️ الدردشة الصوتية</b>
+      <button id="closeVoicePanel" class="nav-btn icon-only">✕</button>
+    </div>
+    <div class="voice-controls">
+      <button id="micBtn" class="voice-ctrl">🎤 المايك: يعمل</button>
+      <button id="deafenBtn" class="voice-ctrl">🔊 السماعة: تعمل</button>
+    </div>
+    <div class="voice-controls">
+      <button id="musicBtn2" class="voice-ctrl">🎵 الموسيقى التحفيزية: تعمل</button>
+      <input id="musicVol" class="vol-slider" type="range" min="0" max="100" value="45" title="حدة الموسيقى">
+    </div>
+    <div class="voice-hint muted">اضغط على «اتصال صوتي» للانضمام — كل شخص يتحكم بمايكروفونه الخاص. يمكنك كتم أي شخص من قائمته.</div>
+    <div id="voiceList" class="voice-list"></div>
+    <div class="voice-status" id="voiceStatus"></div>
+  </div>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <h1>JAMJOM Strategy — English Practice 🎯</h1>
+        <p>JSEP | تدرّب على الإنجليزية، نافس أصدقاءك في الوقت الحقيقي 🏆، وتحدث معهم صوتيًا 🎙️</p>
+      </div>
+
+      <div class="card config-banner" id="configBanner">
+        <div class="config-title">⚙️ إعدادات الجولة الحالية <span class="muted">(يحددها المضيف)</span></div>
+        <div class="config-chips" id="configChips"></div>
+        <div class="round-timer" id="roundTimerHome"></div>
+      </div>
+
+      <div class="home-grid">
+        <div class="card join-card">
+          <h2>🎯 انضم إلى المسابقة</h2>
+          <label class="field-label">🔑 كود الغرفة (من المضيف)</label>
+          <input id="roomInput" class="text-input" type="text" maxlength="8" placeholder="مثال: K7M2QX" autocomplete="off" dir="ltr" style="text-transform:uppercase">
+          <div id="roomCodeHint" class="muted" style="font-size:0.82rem;margin:4px 0 8px"></div>
+
+          <label class="field-label">اسمك (يفضّل الاسم الكامل)</label>
+          <input id="nameInput" class="text-input" type="text" maxlength="30" placeholder="اكتب اسمك هنا..." autocomplete="off">
+
+          <label class="field-label">اختر رمزك</label>
+          <div class="avatar-row" id="avatarRow"></div>
+
+          <button id="startBtn" class="big-btn">ابدأ التحدي 🚀</button>
+          <div id="joinError" class="error-text"></div>
+          <p class="muted" style="margin-top:12px;font-size:0.85rem">
+            💡 نوع الأسئلة وعددًا ومدتها يحددها المضيف من «🎛️ المضيف» — ادخل باسمك وابدأ فورًا!
+          </p>
+        </div>
+
+        <div class="side-col">
+          <div class="card share-card">
+            <h3>📎 رابط اللعبة الصحيح — شاركه مع أقاربي</h3>
+            <p class="muted">هذا هو الرابط الحقيقي ✅ يفتحه الجميع من أي جوال أو كمبيوتر — انسخه وأرسله على الواتساب مباشرة!</p>
+            <input id="shareLinkInput" class="text-input link-input" readonly dir="ltr">
+            <button id="copyLinkBtn" class="big-btn">📋 نسخ الرابط</button>
+            <button id="sendLinkBtn" class="big-btn alt">📤 مشاركة الرابط</button>
+            <p class="muted" style="margin-top:10px;font-size:0.82rem">💡 افتح اللعبة أنت أيضًا من هذا الرابط (وليس من المعاينة) ليعمل المايكروفون بشكل مثالي 🎙️</p>
+          </div>
+          <div class="card">
+            <h3>🔥 المتصدرون الآن</h3>
+            <div id="homeMiniBoard" class="mini-board"><div class="muted">لا يوجد لاعبون بعد — كن الأول!</div></div>
+            <a href="#/board" class="link-btn">عرض اللوحة الكاملة 🏆</a>
+          </div>
+          <div class="card">
+            <h3>📖 كيف تلعب؟</h3>
+            <ol class="how-list">
+              <li>المضيف يحدد نوع الأسئلة والمستوى والوقت من «🎛️ المضيف».</li>
+              <li>اكتب اسمك واضغط «ابدأ التحدي».</li>
+              <li>أجب عن الأسئلة — كل إجابة صحيحة = 100 نقطة + مكافأة السرعة ⚡</li>
+              <li>افتح «🎙️ اتصال صوتي» للتحدث مع الجميع أثناء اللعب!</li>
+              <li>تابع الترتيب المباشر على اللوحة 🏆</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-top">
+        <div class="chip" id="qCounter">سؤال 1 / 10</div>
+        <div class="chip score-chip">⭐ <span id="qScore">0</span> نقطة</div>
+        <div class="chip streak-chip">🔥 سلسلة: <span id="qStreak">0</span></div>
+        <div class="chip rank-chip">📊 الترتيب: <span id="qRank">-</span></div>
+        <div class="chip round-chip" id="roundTimerQuiz">⏱️</div>
+      </div>
+      <div class="timer-wrap"><div class="timer-bar" id="timerBar"></div></div>
+
+      <div class="card quiz-card">
+        <div class="q-meta">
+          <span class="tag" id="qCategory">قواعد</span>
+          <span class="tag tag-type" id="qType">أكمل</span>
+          <span class="tag tag-level" id="qLevel">سهل</span>
+        </div>
+        <div class="passage-box" id="passageBox" style="display:none"></div>
+        <h2 class="question-text" dir="ltr" id="questionText">...</h2>
+        <div class="options" id="optionsBox"></div>
+        <div class="explain-box" id="explainBox" style="display:none">
+          <div class="explain-title" id="explainTitle">✅ إجابة صحيحة!</div>
+          <div class="explain-text" id="explainText"></div>
+        </div>
+        <div class="quiz-actions">
+          <button id="nextBtn" class="big-btn" style="display:none">التالي ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOBBY (waiting room) ============ -->
+    <section id="view-lobby" class="view">
+      <div class="card lobby-card">
+        <div class="lobby-badge">⏳ قاعة الانتظار</div>
+        <h2 class="lobby-comp" id="lobbyCompName">JAMJOM Strategy — English Practice</h2>
+        <p class="lobby-status" id="lobbyStatus">انضممت بنجاح! بانتظار المضيف لبدء المسابقة... 🚀</p>
+        <div class="voice-hint muted">🎙️ افتح «اتصال صوتي» من الأعلى للتحدث مع المشاركين أثناء الانتظار</div>
+        <h3 style="margin-top:18px">👥 المتسابقون المنتظرون (<span id="lobbyCount">0</span>) <small class="muted" id="lobbyReadyCount"></small></h3>
+        <div id="lobbyPlayers" class="lobby-players"></div>
+        <button id="readyBtn" class="big-btn ready-btn" style="display:none;margin-top:12px">✋ أنا جاهز!</button>
+
+        <div class="lobby-share">
+          <h3>📎 ادعُ أصدقاءك للسباق — انسخ الرابط وأرسله الآن</h3>
+          <input id="lobbyShareLink" class="text-input link-input" readonly dir="ltr">
+          <div class="lobby-share-btns">
+            <button id="lobbyCopyBtn" class="big-btn">📋 نسخ الرابط</button>
+            <button id="lobbyShareBtn" class="big-btn alt">📤 مشاركة</button>
+          </div>
+        </div>
+
+        <button id="lobbyStartBtn" class="big-btn" style="margin-top:18px">🚀 ابدأ المسابقة الآن (للمضيف)</button>
+        <div class="round-timer" id="roundTimerLobby"></div>
+      </div>
+    </section>
+
+    <!-- ============ REVEAL (sync mode: answer shown to everyone) ============ -->
+    <section id="view-reveal" class="view">
+      <div id="revealBox"></div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="view-result" class="view">
+      <div class="card result-card">
+        <div class="result-emoji" id="resultEmoji">🏆</div>
+        <h2 id="resultTitle">أحسنت!</h2>
+        <div class="big-score"><span id="resultScore">0</span> <small>نقطة</small></div>
+        <div class="result-stats">
+          <div class="stat"><div class="stat-num" id="rCorrect">0</div><div class="stat-label">إجابة صحيحة</div></div>
+          <div class="stat"><div class="stat-num" id="rAccuracy">0%</div><div class="stat-label">الدقة</div></div>
+          <div class="stat"><div class="stat-num" id="rStreak">0</div><div class="stat-label">أطول سلسلة</div></div>
+          <div class="stat"><div class="stat-num" id="rRank">-</div><div class="stat-label">الترتيب</div></div>
+        </div>
+        <div class="result-actions">
+          <button id="shareBtn" class="big-btn">📤 شارك نتيجتك</button>
+          <button id="againBtn" class="big-btn alt">📚 اختبار جديد بنفس النوع</button>
+          <a href="#/board" class="big-btn ghost">🏆 لوحة الترتيب</a>
+          <button id="exitBtn" class="big-btn ghost">🚪 خروج وبدء جديد</button>
+        </div>
+        <div class="next-steps">
+          <h3>🤔 ماذا بعد؟</h3>
+          <p>🏁 انتهت المسابقة وحُفظت نتيجتك أعلاه.</p>
+          <p>⏳ <b>انتظر المضيف</b> ليبدأ سباقًا جديدًا (سيظهر لك تلقائيًا)، أو اضغط «🚪 خروج وبدء جديد» لتبدأ مسابقة أخرى بنفسك.</p>
+        </div>
+
+        <div class="end-options" id="endOptions">
+          <h3>🎛️ خيارات المضيف بعد النتائج</h3>
+          <div class="result-actions">
+            <button id="endReplayBtn" class="big-btn">🔄 إعادة نفس المسابقة</button>
+            <button id="endNewBtn" class="big-btn alt">🆕 مسابقة جديدة</button>
+            <button id="endCloseBtn" class="big-btn danger">🔒 إغلاق الغرفة</button>
+          </div>
+          <p class="muted" style="font-size:0.82rem">⚠️ المسابقة الجديدة تمسح الجلسة بالكامل — اللاعبون يعيدون الدخول. إغلاق الغرفة يمسح كل شيء نهائيًا.</p>
+        </div>
+        <p class="muted" style="margin-top:10px;font-size:0.85rem">💡 «اختبار جديد» يمنحك أسئلة مختلفة بنفس الموضوعات والمستوى الذي اخترته</p>
+      </div>
+    </section>
+
+    <!-- ============ BOARD ============ -->
+    <section id="view-board" class="view">
+      <h2 class="view-title">🏆 لوحة الترتيب المباشرة</h2>
+      <div class="round-timer center" id="roundTimerBoard"></div>
+      <p class="muted center">تتحدث تلقائيًا كل ثانيتين — شاهد تطور الجميع!</p>
+      <div class="podium" id="podium"></div>
+      <div class="card">
+        <div class="board-toolbar">
+          <h3>📋 ترتيب الجولة الحالية</h3>
+          <span class="muted" id="boardUpdated"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="board-table" id="boardTable">
+            <thead>
+              <tr><th>#</th><th>اللاعب</th><th>النقاط</th><th>التقدم</th><th>صحيحة</th><th>الدقة</th><th>🔥</th></tr>
+            </thead>
+            <tbody id="boardBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📈 تطور اللاعبين (كل الجولات)</h3>
+        <div class="table-wrap">
+          <table class="board-table" id="statsTable">
+            <thead>
+              <tr><th>#</th><th>اللاعب</th><th>النقاط الكلية</th><th>الجولات</th><th>🏆 فوز</th><th>أفضل نتيجة</th><th>الدقة الكلية</th></tr>
+            </thead>
+            <tbody id="statsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ADMIN ============ -->
+    <section id="view-admin" class="view">
+      <h2 class="view-title">🎛️ لوحة تحكم المضيف</h2>
+
+      <div class="card" id="adminSetupCard" style="display:none">
+        <h3>🔑 إنشاء رمز التحكم</h3>
+        <p class="muted">أنت المتحكّم في اللعبة. أنشئ رمزًا سريًا (PIN) للتحكم في الجولات والنتائج.</p>
+        <input id="newPinInput" class="text-input" type="password" inputmode="numeric" placeholder="مثال: 1234">
+        <button id="setupPinBtn" class="big-btn">إنشاء الرمز</button>
+      </div>
+
+      <div class="card" id="adminLoginCard" style="display:none">
+        <h3>🔓 تسجيل دخول المضيف</h3>
+        <input id="pinInput" class="text-input" type="password" inputmode="numeric" placeholder="أدخل رمز التحكم">
+        <button id="loginBtn" class="big-btn">دخول</button>
+        <div id="loginError" class="error-text"></div>
+      </div>
+
+      <div id="adminDash" style="display:none">
+        <div class="card" id="roomsCard">
+          <h3>🏠 الغرف (كل مسابقة بغرفتها)</h3>
+          <div id="currentRoomChip" class="chip" style="margin-bottom:10px">⚠️ لم تختر غرفة بعد</div>
+          <div class="settings-row">
+            <div>
+              <label class="field-label">اسم المسابقة الجديدة (اختياري):</label>
+              <input id="newRoomName" class="text-input" type="text" maxlength="60" placeholder="مثال: مسابقة الجمعة">
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button id="roomCreateSync" class="big-btn">🎓 غرفة جديدة — وضع متزامن (كاهاوت)</button>
+            <button id="roomCreateSelf" class="big-btn alt">⚡ غرفة جديدة — وضع حر</button>
+          </div>
+          <div id="roomsList" class="rooms-list"></div>
+        </div>
+        <div class="card">
+          <h3>⚙️ إعداد اللعبة (يحددها المضيف)</h3>
+
+          <label class="field-label">🏆 اسم المسابقة (يظهر للمتسابقين عند الدخول):</label>
+          <input id="compNameInput" class="text-input" type="text" maxlength="60" placeholder="مثال: JAMJOM Strategy — English Practice">
+
+          <label class="field-label">📚 نوع الأسئلة (اختر واحدًا أو أكثر):</label>
+          <div class="chip-select" id="catChips">
+            <button class="sel-chip active" data-cat="grammar">📐 قواعد</button>
+            <button class="sel-chip active" data-cat="tenses">⏳ أزمنة</button>
+            <button class="sel-chip active" data-cat="vocab">📚 مفردات</button>
+            <button class="sel-chip active" data-cat="verbs">🔤 أفعال شاذة</button>
+            <button class="sel-chip active" data-cat="phrases">💬 عبارات وتراكيب</button>
+            <button class="sel-chip active" data-cat="common">🗣️ محادثة وأخطاء شائعة</button>
+          </div>
+
+          <label class="field-label">🎯 مستوى الصعوبة:</label>
+          <div class="chip-select" id="lvlChips">
+            <button class="sel-chip active" data-lvl="easy">🟢 سهل</button>
+            <button class="sel-chip active" data-lvl="medium">🟡 متوسط</button>
+            <button class="sel-chip active" data-lvl="hard">🔴 صعب</button>
+            <button class="sel-chip" data-lvl="expert">💀 خبير (صعوبة كبيرة جدًا)</button>
+          </div>
+
+          <label class="field-label">🧩 المواضيع الفرعية — اضغط على الموضوع الذي تريد التركيز عليه (اترك الكل مفعّلًا للشمول):</label>
+          <div id="subtopicBox" class="subtopic-box"></div>
+
+          <div class="settings-row">
+            <div>
+              <label class="field-label">📝 عدد الأسئلة:</label>
+              <select id="qCountSelect" class="text-input">
+                <option value="5">5 أسئلة</option>
+                <option value="10" selected>10 أسئلة</option>
+                <option value="15">15 سؤال</option>
+                <option value="20">20 سؤال</option>
+                <option value="30">30 سؤال</option>
+                <option value="50">50 سؤال (تحدٍّ كبير)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">⏱️ مدة الجولة:</label>
+              <select id="durationSelect" class="text-input">
+                <option value="0" selected>بدون وقت (حتى ينتهي الجميع)</option>
+                <option value="3">3 دقائق</option>
+                <option value="5">5 دقائق</option>
+                <option value="10">10 دقائق</option>
+                <option value="15">15 دقيقة</option>
+                <option value="20">20 دقيقة</option>
+                <option value="30">30 دقيقة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div>
+              <label class="field-label">🎓 أسلوب تقديم الأسئلة:</label>
+              <select id="pacingSelect" class="text-input">
+                <option value="sync" selected>متزامن (كاهاوت) — سؤال للجميع + كشف الإجابة</option>
+                <option value="self">حر — كل لاعب يجيب وينتقل بسرعته</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">⏲️ وقت السؤال (المتزامن):</label>
+              <select id="perQSelect" class="text-input">
+                <option value="15">15 ثانية</option>
+                <option value="20">20 ثانية</option>
+                <option value="30" selected>30 ثانية</option>
+                <option value="45">45 ثانية</option>
+                <option value="60">60 ثانية</option>
+                <option value="90">90 ثانية</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">👀 مدة كشف الإجابة:</label>
+              <select id="revealSecSelect" class="text-input">
+                <option value="5">5 ثوانٍ</option>
+                <option value="8">8 ثوانٍ</option>
+                <option value="10" selected>10 ثوانٍ</option>
+                <option value="15">15 ثانية</option>
+                <option value="20">20 ثانية</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">⭐ نقاط الإجابة الصحيحة:</label>
+              <select id="pointsSelect" class="text-input">
+                <option value="50">50 نقطة</option>
+                <option value="100" selected>100 نقطة</option>
+                <option value="200">200 نقطة</option>
+                <option value="500">500 نقطة</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">👥 الحد الأقصى للمشاركين:</label>
+              <input id="maxPlayersInput" class="text-input" type="number" min="0" max="200" placeholder="0 = بلا حد">
+            </div>
+            <div>
+              <label class="field-label">🚪 غرفة الانتظار:</label>
+              <button id="lobbyToggleBtn" class="big-btn ghost">🔓 إغلاق غرفة الانتظار</button>
+            </div>
+            <div>
+              <label class="field-label">🚷 الانضمام أثناء اللعب:</label>
+              <label class="field-label" style="font-weight:400"><input id="allowLateJoinChk" type="checkbox"> السماح بالانضمام في منتصف المسابقة</label>
+            </div>
+          </div>
+
+          <div class="admin-actions">
+            <button class="big-btn alt" data-action="configure">💾 حفظ الإعدادات</button>
+            <button class="big-btn" data-action="start-round">🚀 ابدأ المسابقة الآن للجميع</button>
+          </div>
+          <div id="poolInfo" class="pool-info"></div>
+          <div id="configMsg" class="success-text"></div>
+        </div>
+
+        <div class="admin-cards">
+          <div class="card stat-card"><div class="stat-num" id="aPlayers">0</div><div class="stat-label">لاعب</div></div>
+          <div class="card stat-card"><div class="stat-num" id="aFinished">0</div><div class="stat-label">أنهوا الجولة</div></div>
+          <div class="card stat-card"><div class="stat-num" id="aPhase">-</div><div class="stat-label">حالة اللعبة</div></div>
+          <div class="card stat-card"><div class="stat-num" id="aTimer">∞</div><div class="stat-label">الوقت المتبقي</div></div>
+        </div>
+
+        <div class="card">
+          <h3>🎛️ أدوات التحكم</h3>
+          <div class="admin-actions">
+            <button class="big-btn" data-action="finish">🏁 إنهاء الجولة وتسجيل النتائج</button>
+            <button class="big-btn ghost" data-action="open">🔓 فتح الجولة للعب</button>
+            <button class="big-btn ghost" data-action="report">📋 نسخ تقرير شامل</button>
+            <a href="#/stage" class="big-btn ghost">🖥️ وضع العرض على الشاشة</a>
+            <button class="big-btn ghost" data-action="clear-players">👥 مسح اللاعبين الحاليين</button>
+            <button class="big-btn danger" data-action="clear-stats">🗑️ مسح كل الإحصائيات</button>
+            <button class="big-btn danger" id="logoutAdminBtn">🚪 خروج من وضع المضيف</button>
+          </div>
+          <div id="adminMsg" class="success-text"></div>
+        </div>
+
+        <div class="card">
+          <h3>👥 تفاصيل اللاعبين (لكل سؤال)</h3>
+          <div class="table-wrap">
+            <table class="board-table" id="detailTable">
+              <thead id="detailHead"></thead>
+              <tbody id="detailBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="bankManager">
+          <h3>🏦 بنك الأسئلة (إضافة/تعديل/حذف — يُحفظ في الخادم)</h3>
+          <div class="settings-row">
+            <div>
+              <label class="field-label">🔎 بحث:</label>
+              <input id="bankSearch" class="text-input" type="text" placeholder="ابحث في نص السؤال…">
+            </div>
+            <div>
+              <label class="field-label">📂 التصنيف:</label>
+              <select id="bankFilterCat" class="text-input">
+                <option value="">كل التصنيفات</option>
+                <option value="grammar">📘 قواعد</option>
+                <option value="tenses">⏳ أزمنة</option>
+                <option value="vocab">🧠 مفردات</option>
+                <option value="verbs">🏃 أفعال</option>
+                <option value="phrases">💬 عبارات</option>
+                <option value="common">⭐ الأكثر استخدامًا</option>
+                <option value="reading">📖 قراءة</option>
+              </select>
+            </div>
+          </div>
+          <div id="bankList" class="bank-list"></div>
+
+          <h4 style="margin-top:14px">➕ إضافة/تعديل سؤال</h4>
+          <div id="bankForm">
+            <div class="settings-row">
+              <div>
+                <label class="field-label">النوع:</label>
+                <select id="bankKind" class="text-input">
+                  <option value="mcq">🔘 اختيار من متعدد</option>
+                  <option value="text">✍️ كتابة إجابة</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">التصنيف:</label>
+                <select id="bankCategory" class="text-input">
+                  <option value="grammar">📘 قواعد</option>
+                  <option value="tenses">⏳ أزمنة</option>
+                  <option value="vocab">🧠 مفردات</option>
+                  <option value="verbs">🏃 أفعال</option>
+                  <option value="phrases">💬 عبارات</option>
+                  <option value="common">⭐ الأكثر استخدامًا</option>
+                  <option value="reading">📖 قراءة</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">المستوى:</label>
+                <select id="bankLevel" class="text-input">
+                  <option value="easy">سهل</option>
+                  <option value="medium">متوسط</option>
+                  <option value="hard">صعب</option>
+                  <option value="expert">خبير</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">الموضوع الفرعي (اختياري):</label>
+                <input id="bankSubtopic" class="text-input" type="text" placeholder="مثال: prepositions">
+              </div>
+              <div>
+                <label class="field-label">النوع الفرعي (نص حر):</label>
+                <input id="bankType" class="text-input" type="text" placeholder="مثال: اختر الإجابة الصحيحة">
+              </div>
+            </div>
+            <label class="field-label">نص السؤال (بالإنجليزية):</label>
+            <textarea id="bankQ" class="text-input" rows="2" dir="ltr"></textarea>
+            <label class="field-label">الخيارات (للاختيار من متعدد — سطر لكل خيار، A-D بالترتيب):</label>
+            <textarea id="bankChoices" class="text-input" rows="4" dir="ltr" placeholder="option A&#10;option B&#10;option C&#10;option D"></textarea>
+            <label class="field-label">الإجابة الصحيحة (حرف A-D للاختيار، أو الإجابة/إجابات مفصولة بـ / للكتابة):</label>
+            <input id="bankAnswer" class="text-input" type="text" dir="ltr" placeholder="A   أو   answer / alternative">
+            <label class="field-label">التوضيح (يظهر بعد الإجابة):</label>
+            <textarea id="bankExplain" class="text-input" rows="2"></textarea>
+            <button id="bankSubmitBtn" class="big-btn" style="margin-top:10px">➕ إضافة السؤال</button>
+            <button id="bankExportBtn" class="big-btn ghost" style="margin-top:10px">📥 تصدير كل الأسئلة (JSON)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAGE (big screen) ============ -->
+    <section id="view-stage" class="view stage-view">
+      <h1 class="stage-title">🏆 نتائج تحدي الإنجليزية 🏆</h1>
+      <div class="round-timer center stage-timer" id="roundTimerStage"></div>
+      <div class="podium stage-podium" id="stagePodium"></div>
+      <div class="stage-table-wrap">
+        <table class="stage-table" id="stageTable"><tbody id="stageBody"></tbody></table>
+      </div>
+      <a href="#/home" class="nav-btn stage-back">🏠 العودة</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    🎯 JSEP — JAMJOM Strategy in English Practice | تدرّب، نافس، وتحدّث بالإنجليزية 🎙️
+  </footer>
+
+  <canvas id="confettiCanvas"></canvas>
+  <div id="toast"></div>
+  <div id="speakingBanner" class="speaking-banner"></div>
+
+  <!-- host quick controls (visible during a running round) -->
+  <div id="hostQuickBar" class="host-quick-bar" style="display:none">
+    <button id="hbPause" class="hq-btn">⏸️ إيقاف</button>
+    <button id="hbNext" class="hq-btn" style="display:none">⏭️ السؤال التالي</button>
+    <button id="hbFinish" class="hq-btn warn">🏁 إنهاء</button>
+  </div>
+
+  <!-- live text chat -->
+  <button id="chatToggleBtn" class="chat-fab">💬<span id="chatBadge" class="chat-badge" style="display:none">•</span></button>
+  <div id="chatPanel" class="chat-panel">
+    <div class="chat-head">
+      <b>💬 دردشة المتسابقين</b>
+      <button id="chatCloseBtn" class="chat-x">✕</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div class="chat-input-row">
+      <input id="chatInput" class="text-input" type="text" maxlength="300" placeholder="اكتب رسالتك…">
+      <button id="chatSendBtn" class="big-btn send-btn">إرسال ➤</button>
+    </div>
+    <div class="muted chat-note">🛡️ المضيف يمكنه حذف الرسائل وكتم أي مشارك</div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

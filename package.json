@@ -1,0 +1,13 @@
+{
+  "name": "family-english-challenge",
+  "version": "4.0.0",
+  "description": "Family English quiz game — multiplayer, voice chat, live leaderboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js && node test_v4.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
